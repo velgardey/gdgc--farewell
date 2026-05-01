@@ -38,7 +38,7 @@ export function SlideWishes() {
         [ SIMULATION RUNNING ]
       </div>
       <div className="absolute bottom-12 right-12 text-xs text-matrix-dim matrix-glow-text tracking-widest z-10">
-        ARCHITECH : ▮▮▮▮▮▮▮▮
+        ARCHITECT : ▮▮▮▮▮▮▮▮
       </div>
     </div>
   );

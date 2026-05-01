@@ -19,8 +19,8 @@ export function SlideGettingStarted() {
       </div>
 
       {/* 4. CONTENT LAYER */}
-      <div className="fixed top-70 left-0 w-full z-50 flex flex-col items-center pt-12 px-6"> 
-        <div className="text-matrix-dim text-xs tracking-[0.4em] mb-12 matrix-glow-text uppercase">
+      <div className="relative z-50 flex flex-col items-center w-full px-6 text-center"> 
+        <div className="text-matrix-dim text-xs tracking-[0.4em] mb-8 matrix-glow-text uppercase">
           GETTING STARTED
         </div>
         

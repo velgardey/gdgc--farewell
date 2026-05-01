@@ -4,7 +4,7 @@ import TorS from "@/assets/TorS.png";
 
 export function SlideTorSRules() {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-12 gap-40 h-full w-full items-center px-12 md:px-72">
+    <div className="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-24 h-full w-full items-center px-12 md:px-24">
       <div className="md:col-span-4 space-y-6">
         <div className="text-matrix-dim text-xs tracking-[0.4em] matrix-glow-text">
           // Now dodge this
@@ -16,7 +16,7 @@ export function SlideTorSRules() {
               showPrompt={false}
             />
         </h1>
-        <ul className="space-y-4 text-xxl md:text-2xl font-light matrix-glow-text">
+        <ul className="space-y-4 text-xl md:text-2xl font-light matrix-glow-text">
           <li className="flex items-center gap-3">
             <span className="text-matrix-dim text-sm">[01]</span> 
             <span>You either tell the truth or take a shot</span>

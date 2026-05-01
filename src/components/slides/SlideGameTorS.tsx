@@ -4,7 +4,7 @@ import TorS from "@/assets/TorS.png";
 
 export function SlideGameTorS() {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-12 gap-50 h-full w-full items-center px-12 md:px-52">
+    <div className="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-24 h-full w-full items-center px-12 md:px-24">
       <div className="md:col-span-4 space-y-6">
         <div className="text-matrix-dim text-xs tracking-[0.4em] matrix-glow-text">
           // Now dodge this

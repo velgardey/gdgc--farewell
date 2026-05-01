@@ -81,9 +81,9 @@ export function SlideConfess() {
       {/* FOREGROUND: Central Text Console */}
       <div className="relative z-10 flex flex-col items-center text-center p-8 bg-black/80 backdrop-blur-[2px] border border-[#00FF41]/20 rounded-sm shadow-[0_0_30px_rgba(0,255,65,0.1)]">
         
-        <h1 className="text-6xl md:text-8xl tracking-tighter matrix-glow-text-strong mb-2">
+        <h1 className="text-4xl md:text-6xl lg:text-7xl tracking-tighter matrix-glow-text-strong mb-2">
           <Typewriter
-              lines={["ANNONYMOUS CONFESSION"]}
+              lines={["ANONYMOUS CONFESSION"]}
               speed={55}
               showPrompt={false}
             />
