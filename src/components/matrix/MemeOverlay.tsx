@@ -116,19 +116,22 @@ export function MemeOverlay({
     }, 500);
   }, [onMemeActive]);
 
-  const spawnMeme = useCallback(() => {
-    // Don't spawn if one is already showing
-    if (memeActiveRef.current) return;
-    // Don't spawn if all memes have been shown
-    if (queueIndexRef.current >= totalMemes) {
-      // Quick beep to indicate pool exhausted
+  const showMemeAtOffset = useCallback((offset: number) => {
+    let targetIndex;
+    if (memeActiveRef.current) {
+      targetIndex = (queueIndexRef.current - 1) + offset;
+    } else {
+      targetIndex = offset === 1 ? queueIndexRef.current : queueIndexRef.current - 1;
+    }
+
+    if (targetIndex < 0 || targetIndex >= totalMemes) {
       beep(200, 200, 0.08);
       return;
     }
 
-    const item = memeQueue[queueIndexRef.current];
-    queueIndexRef.current++;
-    const memeNumber = queueIndexRef.current; // 1-based
+    const item = memeQueue[targetIndex];
+    queueIndexRef.current = targetIndex + 1;
+    const memeNumber = targetIndex + 1; // 1-based
 
     const caption =
       GLITCH_CAPTIONS[Math.floor(Math.random() * GLITCH_CAPTIONS.length)];
@@ -159,32 +162,55 @@ export function MemeOverlay({
   }, [memeQueue, totalMemes, onMemeActive]);
 
   // Key listener:
-  //   M key → summon next meme (only when no meme is showing)
-  //   Any key → dismiss active meme
+  //   B key → summon previous meme
+  //   M or N key → summon next meme
+  //   Any other key → dismiss active meme
   useEffect(() => {
     if (!enabled) return;
 
     const onKey = (e: KeyboardEvent) => {
+      const key = e.key.toLowerCase();
+
       if (memeActiveRef.current) {
-        // Any key dismisses the current meme
+        if (key === "b") {
+          e.preventDefault();
+          e.stopPropagation();
+          showMemeAtOffset(-1);
+          return;
+        }
+        if (key === "m" || key === "n") {
+          e.preventDefault();
+          e.stopPropagation();
+          showMemeAtOffset(1);
+          return;
+        }
+
+        // Any other key dismisses the current meme
         e.preventDefault();
         e.stopPropagation();
         dismissMeme();
         return;
       }
 
-      // M key summons the next meme
-      if (e.key === "m" || e.key === "M") {
+      // If no meme is active
+      if (key === "b") {
         e.preventDefault();
         e.stopPropagation();
-        spawnMeme();
+        showMemeAtOffset(-1);
+        return;
+      }
+      if (key === "m" || key === "n") {
+        e.preventDefault();
+        e.stopPropagation();
+        showMemeAtOffset(1);
+        return;
       }
     };
 
     // Capture phase so we intercept before slide navigation
     window.addEventListener("keydown", onKey, true);
     return () => window.removeEventListener("keydown", onKey, true);
-  }, [enabled, dismissMeme, spawnMeme]);
+  }, [enabled, dismissMeme, showMemeAtOffset]);
 
   if (!enabled || !activeMeme) return null;
 
