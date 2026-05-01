@@ -19,23 +19,15 @@ export function SlideTorSRules() {
         <ul className="space-y-4 text-xxl md:text-2xl font-light matrix-glow-text">
           <li className="flex items-center gap-3">
             <span className="text-matrix-dim text-sm">[01]</span> 
-            <span>Rule 1</span>
+            <span>You either tell the truth or take a shot</span>
           </li>
           <li className="flex items-center gap-3">
             <span className="text-matrix-dim text-sm">[02]</span> 
-            <span>Rule 2</span>
+            <span>You have 3 lives, 3 shots</span>
           </li>
           <li className="flex items-center gap-3">
             <span className="text-matrix-dim text-sm">[03]</span> 
-            <span>Rule 3</span>
-          </li>
-          <li className="flex items-center gap-3">
-            <span className="text-matrix-dim text-sm">[04]</span> 
-            <span>Rule 4</span>
-          </li>
-          <li className="flex items-center gap-3">
-            <span className="text-matrix-dim text-sm">[05]</span> 
-            <span>Rule 5</span>
+            <span>If you are found lying, then you shall be punished</span>
           </li>
         </ul>
 

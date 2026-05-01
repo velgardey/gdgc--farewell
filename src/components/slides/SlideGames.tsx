@@ -2,7 +2,11 @@ import { MediaFrame } from "../matrix/MediaFrame";
 import { Typewriter } from "../matrix/Typewriter";
 import game from "@/assets/game.png";
 
-export function SlideGames() {
+interface SlideGamesProps {
+  question: string;
+}
+
+export function SlideGames({ question }: SlideGamesProps) {
   return (
     <div className="grid grid-cols-1 md:grid-cols-12 gap-8 h-full w-full items-center px-12 md:px-48">
       
@@ -16,34 +20,12 @@ export function SlideGames() {
           Who is most<br />likely to 
         </h1>
         
-        {/* <ul className="space-y-4 text-xl md:text-2xl font-light matrix-glow-text">
-          <li className="flex items-center gap-3">
-            <span className="text-matrix-dim text-sm">[01]</span> 
-            <span>OPTION_A _________________</span>
-          </li>
-          <li className="flex items-center gap-3">
-            <span className="text-matrix-dim text-sm">[02]</span> 
-            <span>OPTION_B ________________</span>
-          </li>
-          <li className="flex items-center gap-3">
-            <span className="text-matrix-dim text-sm">[03]</span> 
-            <span>OPTION_C ___________________</span>
-          </li>
-        </ul> */}
-        <div className="text-xxl md:text-3xl font-light matrix-glow-text text-center">
+        <div className="text-2xl md:text-4xl font-light matrix-glow-text">
                   <Typewriter
-                    lines={[
-                      "[1] Laught at their own jokes only?",
-                      "[2] get friend-zoned forever?",
-                      "[3] act busy but do nothing?",
-                      "[4] disappear when bill arrives",
-                      "[5] push bugs instead of features?",
-                      "[6] Google “how to center a div” forever?",
-                      "[7] use ChatGPT for everything? ",
-                    ]}
+                    lines={[question]}
                     showPrompt={false}
                     speed={32}
-                    revealOnClick={true}
+                    revealOnClick={false}
                   />
                 </div>
         

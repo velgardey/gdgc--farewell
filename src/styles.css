@@ -317,3 +317,228 @@
   to   { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
 }
 .meme-in { animation: meme-pop 800ms cubic-bezier(0.2, 0.8, 0.3, 1) forwards; opacity: 0; }
+
+/* ============================
+   MEME OVERLAY SYSTEM
+   Fullscreen "Glitch in the Matrix"
+   ============================ */
+
+.meme-fullscreen-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Dark backdrop */
+.meme-fullscreen-bg {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.92);
+  z-index: 0;
+}
+
+/* ─── Top caption bar ─── */
+.meme-fullscreen-caption-bar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 24px;
+  background: rgba(0, 10, 3, 0.95);
+  border-bottom: 2px solid var(--matrix);
+  box-shadow: 0 2px 20px var(--matrix-shadow);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* ─── Centered meme content ─── */
+.meme-fullscreen-content {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow: hidden;
+}
+.meme-fullscreen-content img,
+.meme-fullscreen-content video {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border: 2px solid var(--matrix);
+  box-shadow:
+    0 0 20px var(--matrix-shadow),
+    0 0 60px var(--matrix-shadow-soft);
+}
+
+/* ─── Bottom status bar ─── */
+.meme-fullscreen-status-bar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 24px;
+  background: rgba(0, 10, 3, 0.95);
+  border-top: 2px solid var(--matrix);
+  box-shadow: 0 -2px 20px var(--matrix-shadow);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--matrix-dim);
+  text-shadow: var(--glow-text);
+}
+
+/* ─── Shared text styles ─── */
+.meme-caption-text {
+  color: var(--matrix);
+  text-shadow: var(--glow-text);
+  animation: meme-caption-flicker 3s infinite;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.meme-caption-hint {
+  color: var(--matrix-dim);
+  text-shadow: var(--glow-text);
+  animation: meme-hint-pulse 2s ease-in-out infinite;
+  font-size: 11px;
+}
+@keyframes meme-hint-pulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+@keyframes meme-caption-flicker {
+  0%, 100% { opacity: 1; }
+  90% { opacity: 1; }
+  91% { opacity: 0.3; }
+  92% { opacity: 1; }
+  95% { opacity: 0.6; }
+  96% { opacity: 1; }
+}
+.meme-caption-close {
+  color: var(--pill-red);
+  text-shadow: 0 0 6px rgba(255, 0, 51, 0.6);
+  flex-shrink: 0;
+  animation: meme-hint-pulse 2s ease-in-out infinite;
+}
+.meme-status-blink {
+  color: var(--pill-red);
+  text-shadow: 0 0 4px rgba(255, 0, 51, 0.5);
+  animation: cursor-blink 1s steps(2, start) infinite;
+}
+
+/* ─── Scanline overlay on meme ─── */
+.meme-scanline-overlay {
+  position: absolute;
+  inset: 0;
+  background-image: var(--gradient-scanline);
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+/* ─── Entrance animation (fullscreen) ─── */
+@keyframes meme-hijack-in {
+  0% {
+    opacity: 0;
+    filter: brightness(5) hue-rotate(90deg) saturate(4) blur(8px);
+    clip-path: inset(50% 50% 50% 50%);
+  }
+  15% {
+    opacity: 1;
+    clip-path: inset(0 60% 0 0);
+    filter: brightness(3) hue-rotate(-45deg) saturate(3);
+  }
+  30% {
+    clip-path: inset(0 0 40% 0);
+    filter: brightness(2) hue-rotate(30deg) saturate(2);
+  }
+  50% {
+    clip-path: inset(0);
+    filter: brightness(1.5) hue-rotate(-15deg);
+  }
+  70% {
+    filter: brightness(1.1);
+  }
+  100% {
+    filter: none;
+    opacity: 1;
+    clip-path: inset(0);
+  }
+}
+.meme-glitch-in {
+  animation: meme-hijack-in 400ms steps(6, end) forwards;
+}
+
+/* ─── Visible state ─── */
+.meme-visible {
+  opacity: 1;
+  animation: meme-subtle-glitch 4s ease-in-out infinite;
+}
+@keyframes meme-subtle-glitch {
+  0%, 100% { filter: none; }
+  47% { filter: none; }
+  48% { filter: brightness(1.2) hue-rotate(10deg); }
+  49% { filter: none; }
+  92% { filter: none; }
+  93% { filter: brightness(0.85) saturate(1.4); }
+  94% { filter: none; }
+}
+
+/* ─── Exit animation (fullscreen) ─── */
+@keyframes meme-hijack-out {
+  0% {
+    opacity: 1;
+    filter: none;
+    clip-path: inset(0);
+  }
+  20% {
+    filter: brightness(2) hue-rotate(-30deg) saturate(3);
+    clip-path: inset(10% 0 20% 0);
+  }
+  50% {
+    filter: brightness(3) hue-rotate(60deg) saturate(5);
+    clip-path: inset(30% 0 40% 0);
+    opacity: 0.7;
+  }
+  80% {
+    filter: brightness(5) blur(4px);
+    clip-path: inset(50% 20% 30% 20%);
+    opacity: 0.3;
+  }
+  100% {
+    opacity: 0;
+    filter: brightness(8) blur(10px);
+    clip-path: inset(50% 50% 50% 50%);
+  }
+}
+.meme-glitch-out {
+  animation: meme-hijack-out 500ms steps(8, end) forwards;
+}
+
+/* ─── HUD bottom bar styles ─── */
+.meme-hud-hint {
+  opacity: 0.4;
+  transition: opacity 200ms ease;
+}
+.meme-hud-hint:hover {
+  opacity: 1;
+}
+.meme-counter {
+  color: var(--matrix-bright);
+  text-shadow: var(--glow-text-strong);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+}

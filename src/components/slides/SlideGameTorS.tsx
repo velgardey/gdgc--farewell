@@ -11,7 +11,7 @@ export function SlideGameTorS() {
         </div>
         <h1 className="text-7xl md:text-9xl font-light leading-none matrix-glow-text-strong">
           <Typewriter
-              lines={["TURHT OR SHOT"]}
+              lines={["TRUTH OR SHOT"]}
               speed={45}
               showPrompt={false}
             />
